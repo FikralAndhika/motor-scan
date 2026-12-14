@@ -1,0 +1,89 @@
+@import url('https://fonts.googleapis.com/css2?family=Share+Tech+Mono&family=Orbitron:wght@400;700;900&display=swap');
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+* { box-sizing: border-box; margin: 0; padding: 0; }
+
+html, body, #root {
+  height: 100%;
+  width: 100%;
+  background: #1a0a00;
+  color: #ff9900;
+  font-family: 'Share Tech Mono', monospace;
+  overflow: hidden;
+  user-select: none;
+  -webkit-tap-highlight-color: transparent;
+}
+
+/* Scrollable areas */
+.scrollable { overflow-y: auto; overflow-x: hidden; }
+.scrollable::-webkit-scrollbar { width: 3px; }
+.scrollable::-webkit-scrollbar-track { background: #1a0800; }
+.scrollable::-webkit-scrollbar-thumb { background: #ff6600; border-radius: 2px; }
+
+/* ECU Button style */
+.ecu-btn {
+  background: linear-gradient(180deg, #3a1500 0%, #1a0800 100%);
+  border: 1px solid #ff6600;
+  color: #ff9900;
+  font-family: 'Share Tech Mono', monospace;
+  font-size: 10px;
+  letter-spacing: 0.05em;
+  padding: 4px 8px;
+  cursor: pointer;
+  transition: all 0.1s;
+}
+.ecu-btn:hover, .ecu-btn.active {
+  background: linear-gradient(180deg, #ff6600 0%, #cc4400 100%);
+  color: #fff;
+}
+.ecu-btn:active { transform: scale(0.97); }
+
+/* ECU Panel */
+.ecu-panel {
+  background: #0d0500;
+  border: 1px solid #ff660033;
+}
+
+/* Tab active */
+.tab-active {
+  background: #ff6600;
+  color: #fff;
+}
+
+/* Heatmap cell */
+.hm-cell {
+  font-size: 7px;
+  text-align: center;
+  font-family: 'Share Tech Mono', monospace;
+  line-height: 1;
+  cursor: pointer;
+  transition: filter 0.1s;
+  border: none;
+}
+.hm-cell:hover { filter: brightness(1.4); outline: 1px solid white; }
+.hm-cell.active-cell { outline: 2px solid white !important; filter: brightness(1.5); }
+
+/* Gauge glow */
+.gauge-glow { filter: drop-shadow(0 0 6px #ff660080); }
+
+/* Blink */
+@keyframes blink { 0%,100%{opacity:1} 50%{opacity:0.2} }
+.blink { animation: blink 1s infinite; }
+
+/* Scan line */
+@keyframes scan { 0%{top:-2px} 100%{top:100%} }
+
+/* Value display */
+.val-display {
+  background: #000;
+  border: 1px solid #ff660060;
+  color: #ff9900;
+  font-family: 'Share Tech Mono', monospace;
+  padding: 2px 6px;
+  font-size: 12px;
+  text-align: right;
+  min-width: 60px;
+}
